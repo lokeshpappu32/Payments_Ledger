@@ -1,0 +1,27 @@
+# ---- Python / Flask backend ----
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.pyc
+backend/instance/*.db
+backend/instance/*.sqlite3
+backend/.env
+backend/.pytest_cache/
+*.pyc
+
+# ---- Node / React frontend ----
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env
+frontend/npm-debug.log*
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Misc ----
+*.log
+.env

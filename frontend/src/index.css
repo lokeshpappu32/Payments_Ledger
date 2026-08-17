@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --color-paper: #faf9f5;
+  --color-paper-dim: #f2f0e8;
+  --color-ink: #14213d;
+  --color-ink-soft: #4b5468;
+  --color-line: #e3e0d4;
+  --color-navy: #0f1a30;
+  --color-navy-soft: #1c2b4a;
+  --color-emerald: #1f7a5c;
+  --color-emerald-soft: #e7f2ec;
+  --color-amber: #b8863b;
+  --color-amber-soft: #f7eedd;
+  --color-rust: #b3412c;
+  --color-rust-soft: #fbeeea;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-emerald-soft);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .ledger-card {
+    background-color: #ffffff;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+  }
+  .amount-figure {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-line);
+  font-size: 0.875rem;
+  outline: none;
+  background-color: #ffffff;
+  color: var(--color-ink);
+}
+.input:focus {
+  border-color: var(--color-emerald);
+}
+.input:disabled {
+  background-color: var(--color-paper-dim);
+  cursor: not-allowed;
+}
+
+@keyframes stamp-in {
+  0% {
+    transform: scale(2.2) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.92) rotate(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-8deg);
+    opacity: 1;
+  }
+}
+
+.animate-stamp {
+  animation: stamp-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
